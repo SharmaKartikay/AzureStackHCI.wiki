@@ -1,6 +1,6 @@
 # Welcome to the AzureStackHCI Deployment and In-Place Upgrade Guide
 
-## Upgrading using an ISO file from Azure Stack HCI OS version 20H2 to 21H2.
+## Upgrading using an ISO file.
 
 Before Upgrading the Azure Stack HCI OS to a newer version manually using the ISO method, it is recommended to upgrade the Azure Stack HCI Cluster Nodes using conventional upgrade methods such as Windows Admin Center or Cluster Aware Updating which will orchestrate the upgrade of each cluster node seamlessly and will allow for the latest image to be downloaded from the Microsoft Update Servers on the internet.
 
