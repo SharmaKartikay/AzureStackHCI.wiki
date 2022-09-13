@@ -28,4 +28,16 @@ Before Upgrading the Azure Stack HCI OS to a newer version manually using the IS
 
 ![image](https://user-images.githubusercontent.com/44971599/189940008-abdb764c-6540-4035-9ab9-eea7f2976654.png)
 
-6. 
+6. The Node will reboot and show the screen as shown below.
+
+![image](https://user-images.githubusercontent.com/44971599/189941786-31d373a1-d658-42b0-9e12-53da89b1cf11.png)
+
+7. Once it has finished upgrading the OS you will see the login window. You may login and confirm the version by running the command: -
+
+      `Get-ComputerInfo | Select OSDisplayVersion`
+
+8. Resume \ Un-Pause the cluster node and failback any resources that were drained before the upgrade.
+
+      `Resume-ClusterNode -Name Node1 -Failback Immediate`
+
+9. Repeat the process above for each node in the Azure Stack HCI Cluster for upgrading all nodes in the cluster and re-register if found unregistered.
