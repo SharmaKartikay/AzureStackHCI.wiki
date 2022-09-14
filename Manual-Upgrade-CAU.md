@@ -2,10 +2,10 @@
 
 Customer who prefers to use command-line to upgrade the Azure Stack HCI OS can use CAU PowerShell and SConfig to orchestrate the OS Upgrades.
 
-### Before we begin
+### Before you begin
 
-When the cluster nodes are connected to WU
-Latest latest Quality Updates are already installed on all cluster nodes.
+1. The cluster nodes must be able to connect to Microsoft Update Servers.
+2. Latest Quality Updates i.e. Monthly are already installed on all cluster nodes.
 
 
 Invoke-CauRun –ClusterName <cluster_name> -CauPluginName Microsoft.RollingUpgradePlugin -CauPluginArguments @{ ‘WuConnected’=’true’; ’UpdateClusterFunctionalLevel’=’true’; } -Force
