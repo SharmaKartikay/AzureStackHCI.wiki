@@ -8,8 +8,8 @@ Before Upgrading the Azure Stack HCI OS to a newer version manually using the IS
 
 ### Before you begin
 1. Download the latest Azure Stack HCI ISO from: [Download Azure Stack HCI Operating System ISO](https://azure.microsoft.com/products/azure-stack/hci/hci-download/)
-2. Ensure each cluster node is at the same Security Update \ Monthly Rollup \ Patch level.
-3. All the cluster nodes must be installed with latest Hardware Updates i.e. BIOS \ Firmware.
+2. Ensure each cluster node is at the same Quality Update i.e. monthly update level.
+3. All the cluster nodes must be installed with latest Hardware Updates i.e. BIOS \ Firmware and Drivers.
 
 ### Starting the In-Place Upgrade
 1. Pause or Suspend and Drain the Cluster Node you are going to upgrade using the PowerShell command: -
