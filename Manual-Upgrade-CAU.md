@@ -9,11 +9,13 @@ Customer who prefers to use command-line to upgrade the Azure Stack HCI OS can u
 
 ### Online Upgrade
 
-To upgrade the cluster from Microsoft Update Servers the command listed below can be executed from one of the Cluster nodes.
+To upgrade the cluster Online from Microsoft Update Servers the command listed below must be executed from a management server \ machine.
 
-`Invoke-CauRun –ClusterName <cluster_name> -CauPluginName Microsoft.RollingUpgradePlugin -CauPluginArguments @{ ‘WuConnected’=’true’; ’UpdateClusterFunctionalLevel’=’true’; } -Force`
+`Invoke-CauRun -Verbose -ClusterName NXC -CauPluginName Microsoft.RollingUpgradePlugin -CauPluginArguments @{'WUConnected'='True';'UpdateClusterFunctionalLevel'='$True';} -Force`
 
- 
+![image](https://user-images.githubusercontent.com/44971599/190673778-a89ef8f3-6572-404b-8840-370a80d1ee45.png)
+
+### Offline Upgrade
 
 When the cluster nodes are not connected to WU, after installing the latest Quality Updates, and the 21H2 setup media has been copied to a share that is accessible to the cluster nodes:
  
