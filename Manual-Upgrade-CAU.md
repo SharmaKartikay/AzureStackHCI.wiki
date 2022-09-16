@@ -17,24 +17,35 @@ To upgrade the cluster Online from Microsoft Update Servers the command listed b
 
 ### Offline Upgrade
 
-When the cluster nodes are not connected to WU, after installing the latest Quality Updates, and the 21H2 setup media has been copied to a share that is accessible to the cluster nodes:
+When the cluster nodes are in disconnected environment and can not reach Online Microsoft Update Servers to WU; we can perform in-place upgrade using CAU after installing the latest Quality Updates, specifying the path to extracted new OS version setup media network share that is accessible to the cluster nodes. Below is the command for reference.
+
+`Invoke-CauRun –ClusterName <cluster_name> -CauPluginName Microsoft.RollingUpgradePlugin -CauPluginArguments @{ 'WuConnected'='false';'PathToSetupMedia'='\some\path\'; 'UpdateClusterFunctionalLevel'='true'; } -Force`
+
+### Upgrading Manually using SConfig
+
+If you do not want to use CAU for some reason, you may manually orchestrate the Feature Update using the following process (using SCONFIG option 6,3 or Setup.exe on each node as explained in Upgrading using an ISO section.)
  
+Foreach node in the cluster follow these steps.
 
-Invoke-CauRun –ClusterName <cluster_name> -CauPluginName Microsoft.RollingUpgradePlugin -CauPluginArguments @{ ‘WuConnected’=’false’;’PathToSetupMedia’=’\some\path\’; ’UpdateClusterFunctionalLevel’=’true’; } -Force
+1. Suspend \ Pause the Cluster Node while draining all resources running on the node.
 
- 
+      `Suspend-ClusterNode -Node <node> -Drain -Wait`
 
-When the customer just does not want to use CAU for some reason, they can manually orchestrate the Feature Update using the following process (using SCONFIG option 6,3 or Setup.exe on each node)
- 
+2. Check all resources have been successfully drained and the output of the command should show all groups on other cluster nodes.
 
-Foreach node in the cluster:
+      `Get-ClusterGroup`
 
-Suspend-ClusterNode -Node <node> -Drain
-Check suspend using Get-ClusterGroup – nothing should be running on the target node…
-Run SCONFIG option 6.3 – OR- run setup.exe, choose the upgrade path in the UI, wait for reboot
-Wait for storage jobs to complete (mirror repair to complete) by running Get-StorageJob until there are no jobs or all jobs complete
-Resume-ClusterNode -Node <node> -Failback
-When all nodes have been upgraded:
+3. Run SCONFIG option 6.3, wait for reboot to occur.
+4. Wait for storage jobs to complete (mirror repair to complete) by running the command below until all jobs are complete.
 
-Update-ClusterFunctionalLevel
-Update-StoragePool
+      `Get-StorageJob`
+
+5. Resume the Cluster Node post successful upgrade.
+
+      `Resume-ClusterNode -Node <node> -Failback`
+
+6. When all nodes have been successfully upgraded run the two commands to update the Cluster Functional Level and Storage Pool.
+
+      `Update-ClusterFunctionalLevel`
+
+      `Update-StoragePool`
