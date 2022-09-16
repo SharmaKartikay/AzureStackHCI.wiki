@@ -11,15 +11,23 @@ Customer who prefers to use command-line to upgrade the Azure Stack HCI OS can u
 
 To upgrade the cluster Online from Microsoft Update Servers the command listed below must be executed from a management server \ machine.
 
-`Invoke-CauRun -Verbose -ClusterName NXC -CauPluginName Microsoft.RollingUpgradePlugin -CauPluginArguments @{'WUConnected'='True';'UpdateClusterFunctionalLevel'='$True';} -Force`
+`Invoke-CauRun -Verbose -ClusterName NXC -CauPluginName Microsoft.RollingUpgradePlugin -CauPluginArguments @{'WUConnected'='True';'UpdateClusterFunctionalLevel'='True';} -Force`
+
+**Upgrade Started**
 
 ![image](https://user-images.githubusercontent.com/44971599/190673778-a89ef8f3-6572-404b-8840-370a80d1ee45.png)
 
+**Upgrade Finished**
+
+![image](https://user-images.githubusercontent.com/44971599/190680280-70b055d4-af4a-4cfa-9a82-d66e5c1cf7ac.png)
+
 ### Offline Upgrade
 
-When the cluster nodes are in disconnected environment and can not reach Online Microsoft Update Servers to WU; we can perform in-place upgrade using CAU after installing the latest Quality Updates, specifying the path to extracted new OS version setup media network share that is accessible to the cluster nodes. Below is the command for reference.
+When the cluster nodes are in disconnected environment and cannot connect to Microsoft Update Servers an in-place upgrade using CAU can be initiated by specifying a network share path of the extracted or mounted ISO accessible to the cluster nodes. Below is the command for reference.
 
-`Invoke-CauRun –ClusterName <cluster_name> -CauPluginName Microsoft.RollingUpgradePlugin -CauPluginArguments @{ 'WuConnected'='false';'PathToSetupMedia'='\some\path\'; 'UpdateClusterFunctionalLevel'='true'; } -Force`
+`Invoke-CauRun -ClusterName <cluster_name> -CauPluginName Microsoft.RollingUpgradePlugin -CauPluginArguments @{ 'WuConnected'='false';'PathToSetupMedia'='\\Share\MountedSetupMedia\'; 'UpdateClusterFunctionalLevel'='true'; } -Force`
+
+![image](https://user-images.githubusercontent.com/44971599/190685811-1dc32fdb-4b71-4edc-96f0-3e10609b4e06.png)
 
 ### Upgrading Manually using SConfig
 
