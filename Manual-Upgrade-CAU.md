@@ -7,8 +7,11 @@ Customer who prefers to use command-line to upgrade the Azure Stack HCI OS can u
 1. The cluster nodes must be able to connect to Microsoft Update Servers.
 2. Latest Quality Updates i.e. Monthly are already installed on all cluster nodes.
 
+### Online Upgrade
 
-Invoke-CauRun –ClusterName <cluster_name> -CauPluginName Microsoft.RollingUpgradePlugin -CauPluginArguments @{ ‘WuConnected’=’true’; ’UpdateClusterFunctionalLevel’=’true’; } -Force
+To upgrade the cluster from Microsoft Update Servers the command listed below can be executed from one of the Cluster nodes.
+
+`Invoke-CauRun –ClusterName <cluster_name> -CauPluginName Microsoft.RollingUpgradePlugin -CauPluginArguments @{ ‘WuConnected’=’true’; ’UpdateClusterFunctionalLevel’=’true’; } -Force`
 
  
 
