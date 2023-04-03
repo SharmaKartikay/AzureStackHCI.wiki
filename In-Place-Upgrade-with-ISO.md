@@ -41,3 +41,30 @@ Before Upgrading the Azure Stack HCI OS to a newer version manually using the IS
       `Resume-ClusterNode -Name Node1 -Failback Immediate`
 
 9. Repeat the process above for each node in the Azure Stack HCI Cluster for upgrading all nodes in the cluster and re-register if found unregistered.
+
+
+### Known Issues
+
+**Issue**: Node status may be incorrectly reported in Azure.
+Azure Stack HCI Cluster Resource shows only one node under 'Nodes' while all nodes are ARC enabled and connected.
+Billing records may only be uploading from one node of the cluster.
+Nodes may report being on different operating system versions from within the Azure portal, but all nodes are on the same version when viewing version information directly on each node.
+Sync-AzureStackHCI only works on one node of the cluster.
+Upon investigation, it may further be noticed that the node which is correctly reporting to Azure is the node the owns the core cluster resource.
+
+**Cause**: The firewall rules that allow the HCI service (hcisvc) to connect to the other nodes of the cluster may be disabled, thus preventing the service from being able to gather the required data from the nodes.
+This is a known issue if upgrading from 22H2 to 23H2 (preview)
+This issue has also been reported in 22H2 after an upgrade using ISO media from 21H2. The cause is currently unknown.
+
+**Mitigation**:
+If the rules are disabled, enable them using the commands below.
+
+>NOTE: The firewall rule associated with the IMDS service (AzsHci-ImdsAttestation-Allow-In) is disabled by default. This firewall rule only needs to be enabled if Azure Benefits is activated.
+
+If activating all rules, use:
+
+`Get-NetFirewallRule | where Name -like "*hci*" | Set-NetFirewallRule -Enabled True`
+
+If activating all rules EXCEPT the IMDS rule, use:
+
+`Get-NetFirewallRule | where Name -like "*hci*" | where Name -NotLike "*imds*" | Set-NetFirewallRule -Enabled True`
