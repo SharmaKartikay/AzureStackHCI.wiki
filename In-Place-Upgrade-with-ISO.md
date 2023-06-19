@@ -45,7 +45,7 @@ Before Upgrading the Azure Stack HCI OS to a newer version manually using the IS
 
 ### Known Issues
 
-* **Issue**: Node status may be incorrectly reported in Azure.
+* **Issue**: Node status may be incorrectly reported in Azure. ([Internal Documentation] (https://eng.ms/docs/cloud-ai-platform/azure-edge-platform-aep/aep-edge/support/azure-stack-css-wiki/azurestackhci/knownissue/disabled-firewall-rules-prevent-cluster-information-from-being-synced-to-azure))
 Azure Stack HCI Cluster Resource shows only one node under 'Nodes' while all nodes are ARC enabled and connected.
 Billing records may only be uploading from one node of the cluster.
 Nodes may report being on different operating system versions from within the Azure portal, but all nodes are on the same version when viewing version information directly on each node.
