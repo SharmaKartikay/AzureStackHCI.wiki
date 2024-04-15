@@ -1,13 +1,15 @@
-`#####*********************************************************************************************************************************************************************************#####
+#####**********************************************************************************************************************************************#####
 ##### This script is supplied as best effort to reduce the manual efforts while deploying 23H2 Clusters that may require rebuilding and reconfiguring the machines before deployment. #####
 #####                                                                                                                                                                                 #####
 ##### Run the parts of the script from a management machine to complete pre-deployment tasks before starting Deployment from Azure Portal.                                            #####
 ##### The IP addresses must be replaced with the Management IPs of the baremetal machines that will form a cluster.                                                                   #####
 ##### Using the IP Addresses curbs any DNS issues since the machines are domain joined.                                                                                               #####
-#####*********************************************************************************************************************************************************************************#####
+#####***********************************************************************************************************************************************#####
 
-Enable-WSManCredSSP -Role Client -DelegateComputer * -Force
-Enable-WSManCredSSP -Role Server -Force
+# Enable WinRM CredSSP on the management Server.
+
+`Enable-WSManCredSSP -Role Client -DelegateComputer * -Force`
+`Enable-WSManCredSSP -Role Server -Force`
 
 #Supply the Local Administrator Credentials of the machines. It must be same for all the machines that will form the cluster.
 $CREDS=(Get-Credential -Message "Local Administrator Account and Password")
@@ -104,4 +106,4 @@ Get-NetAdapterAdvancedProperty -Name SMB* -DisplayName 'VLAN ID'
 Restart-NetAdapter -Name SMB1
 Pause
 Restart-NetAdapter -Name SMB2
-}`
+}
