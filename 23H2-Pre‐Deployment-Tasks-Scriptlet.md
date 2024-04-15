@@ -9,14 +9,17 @@
 # Enable WinRM CredSSP on the management Server.
 
 `Enable-WSManCredSSP -Role Client -DelegateComputer * -Force`
+
 `Enable-WSManCredSSP -Role Server -Force`
+
 `winrm set winrm/config/client '@{TrustedHosts="*"}'`
 
-#Supply the Local Administrator Credentials of the machines. It must be same for all the machines that will form the cluster.
+## Supply the Local Administrator Credentials of the machines. It must be same for all the machines that will form the cluster.
+
 `$CREDS=(Get-Credential -Message "Local Administrator Account and Password")`
 
 #Enable RDP on the machines.
-Invoke-Command -ComputerName 10.1.1.231,10.1.1.232,10.1.1.233 -Credential $CREDS -ScriptBlock{
+`Invoke-Command -ComputerName 10.1.1.231,10.1.1.232,10.1.1.233 -Credential $CREDS -ScriptBlock{
 # Set the path to the 'Terminal Services' registry key
 $tsRegPath = "HKLM:\System\CurrentControlSet\Control\Terminal Server"
 # Enable RDP
@@ -25,7 +28,8 @@ Set-ItemProperty -Path $tsRegPath -Name "fDenyTSConnections" -Value 0
 Set-ItemProperty -Path "$tsRegPath\WinStations\RDP-Tcp" -Name "UserAuthentication" -Value 1
 # Restart the Terminal Services service for the changes to take effect
 Restart-Service -Name TermService -Force
-}
+}`
+
 
 #Install the module AzsHCI.ARCinstaller module, if already installed it will install the latest version.
 Invoke-Command -ComputerName 10.1.1.231,10.1.1.232,10.1.1.233 -Credential $CREDS -ScriptBlock{
