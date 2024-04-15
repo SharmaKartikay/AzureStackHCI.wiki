@@ -1,10 +1,10 @@
-#####**********************************************************************************************************************************************#####
-##### This script is supplied as best effort to reduce the manual efforts while deploying 23H2 Clusters that may require rebuilding and reconfiguring the machines before deployment. #####
-#####                                                                                                                                                                                 #####
-##### Run the parts of the script from a management machine to complete pre-deployment tasks before starting Deployment from Azure Portal.                                            #####
-##### The IP addresses must be replaced with the Management IPs of the baremetal machines that will form a cluster.                                                                   #####
-##### Using the IP Addresses curbs any DNS issues since the machines are domain joined.                                                                                               #####
-#####***********************************************************************************************************************************************#####
+# Overview
+
+* This script is supplied as best effort to reduce the manual efforts while deploying 23H2 Clusters that may require rebuilding and reconfiguring the machines before deployment.
+* Run the parts of the script from a management machine to complete pre-deployment tasks before starting Deployment from Azure Portal.                                            
+* The IP addresses must be replaced with the Management IPs of the BareMetal machines that will form a cluster.                                                                   
+* Using the IP Addresses curbs any DNS issues since the machines are domain joined.                                                                                               
+
 
 # Enable WinRM CredSSP on the management Server.
 
