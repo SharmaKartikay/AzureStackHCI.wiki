@@ -8,11 +8,9 @@
 
 # Enable WinRM CredSSP on the management Server.
 
-`Enable-WSManCredSSP -Role Client -DelegateComputer * -Force`
-
-`Enable-WSManCredSSP -Role Server -Force`
-
-`winrm set winrm/config/client '@{TrustedHosts="*"}'`
+`Enable-WSManCredSSP -Role Client -DelegateComputer * -Force
+Enable-WSManCredSSP -Role Server -Force`
+winrm set winrm/config/client '@{TrustedHosts="*"}'`
 
 ## Supply the Local Administrator Credentials of the machines. It must be same for all the machines that will form the cluster.
 
