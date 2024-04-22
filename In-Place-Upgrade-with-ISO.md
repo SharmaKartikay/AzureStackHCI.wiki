@@ -7,7 +7,7 @@ Before Upgrading the Azure Stack HCI OS to a newer version manually using the IS
 **Note:** Feature updates i.e. the OS version updates are not currently supported through WSUS and hence for any disconnected Azure Stack HCI Environments a manual upgrade using an ISO will be employed.
 
 ### Before you begin
-1. Download the latest Azure Stack HCI ISO from: [Download Azure Stack HCI Operating System ISO](https://azure.microsoft.com/products/azure-stack/hci/hci-download/)
+1. Download the latest Azure Stack HCI ISO from azure portal.
 2. Ensure each cluster node is at the same Quality Update i.e. monthly update level.
 3. All the cluster nodes must be installed with latest Hardware Updates i.e. BIOS \ Firmware and Drivers.
 
